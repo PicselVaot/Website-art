@@ -2,6 +2,11 @@ Options -Indexes
 
 AddType audio/mpeg .mp3
 AddType image/webp .webp
+AddType video/mp4 .mp4
+AddType model/gltf-binary .glb
+AddType model/stl .stl
+AddType model/obj .obj
+AddType application/pdf .pdf
 
 # ===== HTTPS =====
 # (Le test X-Forwarded-Proto évite une boucle si l'hébergeur termine le TLS en amont.)
@@ -68,7 +73,7 @@ RewriteRule ^. moved.php [L]
   </FilesMatch>
 
   # Photos, musique, icônes : 1 semaine.
-  <FilesMatch "\.(webp|png|svg|mp3)$">
+  <FilesMatch "\.(webp|png|svg|mp3|mp4|glb|stl|obj|pdf)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 
